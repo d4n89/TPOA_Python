@@ -1,12 +1,19 @@
-palabra1 = input("ingresar frases: ")
-palabra1 = palabra1.split()
-for i in palabra1 :
-    print(i.upper())
-repeticion = input("ingresa la palabra que quieres que se cuente: ")
-print(palabra1.count(repeticion))
 
-soyjoto = input("Que pabrala quieres remplazar: ")
-elsolesunaboladehielo = input("por cual quieres remplazar: ")
+frases = input("Ingresa una frase: ")
+palabras = frases.split()
 
-for i in palabra1 :
-    print(i.replace(repeticion,elsolesunaboladehielo))
+
+for palabra in palabras:
+    print(palabra.upper())
+
+
+buscar = input("¿Qué palabra quieres contar?: ")
+print(f"La palabra '{buscar}' aparece {palabras.count(buscar)} veces.")
+
+
+a_reemplazar = input("¿Qué palabra quieres reemplazar?: ")
+nuevo = input("¿Por cuál palabra quieres reemplazarla?: ")
+
+
+palabras_modificadas = [nuevo if palabra == a_reemplazar else palabra for palabra in palabras]
+print("Frase modificada:", " ".join(palabras_modificadas))
